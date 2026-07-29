@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>CP Full Practice Exam — 40 Questions</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a1a;font-size:15px;padding:16px}
+.screen{display:none}.screen.active{display:block}
+.start-card{background:#fff;border-radius:12px;border:1px solid #e5e5e5;padding:24px;text-align:center;max-width:540px;margin:0 auto}
+h2{font-size:20px;font-weight:700;margin-bottom:8px}
+.start-sub{font-size:13px;color:#666;margin-bottom:20px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-bottom:20px}
+.chip{font-size:11px;padding:3px 10px;border-radius:20px;font-weight:600}
+.btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn-primary{padding:12px 28px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer;background:#1D9E75;color:#fff}
+.btn-primary:hover{background:#0F6E56}
+.btn-secondary{padding:12px 22px;border-radius:8px;border:1px solid #ddd;font-size:14px;cursor:pointer;background:#fff;color:#555}
+/* Quiz */
+.qz-header{display:flex;align-items:center;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+.q-counter{font-size:13px;font-weight:600;color:#666;white-space:nowrap}
+.prog-wrap{flex:1;height:6px;background:#e5e5e5;border-radius:3px;overflow:hidden;min-width:60px}
+.prog-fill{height:100%;background:#1D9E75;border-radius:3px;transition:width 0.3s}
+.timer{font-size:13px;font-weight:600;padding:4px 12px;border-radius:20px;border:1px solid #ddd;white-space:nowrap}
+.timer.warn{color:#791F1F;border-color:#E24B4A;background:#fff0f0}
+.ch-label{font-size:11px;font-weight:600;padding:3px 10px;border-radius:20px;display:inline-block;margin-bottom:10px}
+.q-text{font-size:15px;font-weight:500;line-height:1.6;margin-bottom:18px}
+.options{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.opt{padding:12px 14px;border-radius:8px;border:1px solid #ddd;font-size:13px;cursor:pointer;text-align:left;background:#fff;line-height:1.4}
+.opt:hover:not(:disabled){background:#f5f5f5}
+.opt.correct{background:#d8f5ee;border-color:#1D9E75;color:#085041}
+.opt.wrong{background:#fff0f0;border-color:#E24B4A;color:#791F1F}
+.feedback{padding:10px 14px;border-radius:8px;font-size:13px;line-height:1.6;display:none;margin-bottom:10px}
+.btn-next{padding:10px 24px;border-radius:8px;border:none;font-size:14px;font-weight:600;cursor:pointer;background:#1D9E75;color:#fff;display:none}
+/* Results */
+.score-hero{text-align:center;padding:24px;border-radius:12px;border:1px solid #e5e5e5;background:#fff;margin-bottom:20px}
+.score-big{font-size:52px;font-weight:700;line-height:1;margin-bottom:4px}
+.score-pct{font-size:17px;font-weight:600;margin-bottom:8px}
+.score-msg{font-size:13px;color:#666;line-height:1.5}
+.ch-results{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:20px}
+.cr-card{background:#fff;border-radius:8px;border:1px solid #e5e5e5;padding:10px}
+.cr-name{font-size:11px;font-weight:600;margin-bottom:4px}
+.cr-bar-bg{height:5px;background:#e5e5e5;border-radius:3px;overflow:hidden;margin-bottom:4px}
+.cr-bar{height:100%;border-radius:3px}
+.cr-score{font-size:11px;color:#666}
+.rv-item{background:#fff;border-radius:8px;border:1px solid #e5e5e5;padding:12px;margin-bottom:8px}
+.rv-q{font-size:13px;font-weight:500;margin-bottom:6px;line-height:1.4}
+.rv-row{font-size:12px;margin-bottom:3px;line-height:1.4}
+.rv-exp{font-size:12px;color:#666;margin-top:6px;padding-top:6px;border-top:1px solid #e5e5e5;line-height:1.5}
+</style>
+</head>
+<body>
+<!-- START -->
+<div class="screen active" id="s-start">
+<div class="start-card">
+  <h2>CP Certification — Full Practice Exam</h2>
+  <div class="start-sub">40 questions · All 10 chapters · Weighted by exam percentage<br>Timed at 72 minutes · Immediate feedback after each question</div>
+  <div class="chips">
+    <span class="chip" style="background:#ddeeff;color:#185FA5">Legal System 15%</span>
+    <span class="chip" style="background:#d8f5ee;color:#085041">Litigation 15%</span>
+    <span class="chip" style="background:#fdeef5;color:#993556">Ethics 12%</span>
+    <span class="chip" style="background:#fef0d8;color:#854F0B">Contracts 10%</span>
+    <span class="chip" style="background:#fff0f0;color:#A32D2D">Torts 10%</span>
+    <span class="chip" style="background:#e8f5d8;color:#3B6D11">Corporate 10%</span>
+    <span class="chip" style="background:#ddeeff;color:#0C447C">Real Estate 8%</span>
+    <span class="chip" style="background:#eeeeff;color:#3C3489">Estate Planning 7%</span>
+    <span class="chip" style="background:#eeeeff;color:#534AB7">Criminal 7%</span>
+    <span class="chip" style="background:#f5f4f0;color:#444">Bankruptcy 6%</span>
+  </div>
+  <div class="btn-row">
+    <button class="btn-primary" onclick="startExam(false)">Start Timed Exam ⏱</button>
+    <button class="btn-secondary" onclick="startExam(true)">Start Untimed Practice</button>
+  </div>
+</div>
+</div>
+
+<!-- QUIZ -->
+<div class="screen" id="s-quiz">
+  <div class="qz-header">
+    <span class="q-counter" id="q-counter">Q 1 / 40</span>
+    <div class="prog-wrap"><div class="prog-fill" id="q-prog" style="width:2.5%"></div></div>
+    <span class="timer" id="timer">72:00</span>
+  </div>
+  <div class="ch-label" id="q-ch-label"></div>
+  <div class="q-text" id="q-text"></div>
+  <div class="options" id="q-opts"></div>
+  <div class="feedback" id="q-feedback"></div>
+  <button class="btn-next" id="btn-next" onclick="nextQ()">Next Question →</button>
+</div>
+
+<!-- RESULTS -->
+<div class="screen" id="s-results">
+  <div class="score-hero" id="score-hero"></div>
+  <div style="font-size:14px;font-weight:600;margin-bottom:10px">Performance by Chapter</div>
+  <div class="ch-results" id="ch-results"></div>
+  <div class="btn-row" style="margin-bottom:20px">
+    <button class="btn-primary" onclick="retake()">Retake Exam</button>
+    <button class="btn-secondary" onclick="toggleReview()">Review Missed Questions</button>
+  </div>
+  <div id="review-section" style="display:none">
+    <div style="font-size:14px;font-weight:600;margin-bottom:10px">Missed Questions — Review</div>
+    <div id="review-list"></div>
+  </div>
+</div>
+
+<script>
+const QS=[
+{ch:"U.S. Legal System",cc:"#185FA5",cb:"#ddeeff",
+q:"Which constitutional doctrine establishes that federal law takes precedence over conflicting state law?",
+opts:["Due Process Clause","Supremacy Clause","Commerce Clause","Full Faith and Credit Clause"],
+ans:1,exp:"The Supremacy Clause (Article VI, Clause 2) establishes the Constitution and federal law as the supreme law of the land, overriding any conflicting state law."},
+{ch:"U.S. Legal System",cc:"#185FA5",cb:"#ddeeff",
+q:"Which case established the Supreme Court's power of judicial review?",
+opts:["Erie Railroad Co. v. Tompkins","Gideon v. Wainwright","McCulloch v. Maryland","Marbury v. Madison"],
+ans:3,exp:"Marbury v. Madison (1803) established the Supreme Court's power to strike down laws that conflict with the Constitution (judicial review)."},
+{ch:"U.S. Legal System",cc:"#185FA5",cb:"#ddeeff",
+q:"For federal diversity jurisdiction, the amount in controversy must exceed:",
+opts:["$25,000","$50,000","$75,000","$100,000"],
+ans:2,exp:"Under 28 U.S.C. § 1332, federal diversity jurisdiction requires complete diversity of citizenship AND an amount in controversy that EXCEEDS $75,000."},
+{ch:"U.S. Legal System",cc:"#185FA5",cb:"#ddeeff",
+q:"Which is a SECONDARY source of law?",
+opts:["Federal statute","State constitution","American Jurisprudence (Am. Jur.)","Administrative regulation"],
+ans:2,exp:"Secondary sources (Am. Jur., Black's Law Dictionary, law review articles) are persuasive but NOT binding. Primary sources are binding authority."},
+{ch:"U.S. Legal System",cc:"#185FA5",cb:"#ddeeff",
+q:"Which form of ADR results in a BINDING decision by a neutral third party?",
+opts:["Mediation","Negotiation","Mini-trial","Arbitration"],
+ans:3,exp:"Arbitration produces a binding decision by the arbitrator. Mediation is non-binding — the mediator facilitates discussion but does not decide the outcome."},
+{ch:"U.S. Legal System",cc:"#185FA5",cb:"#ddeeff",
+q:"'Long arm' jurisdiction allows a court to exercise authority over a non-resident defendant who has had what with the forum state?",
+opts:["A physical presence for 6 months","Minimal contacts","At least one prior lawsuit","A registered business entity"],
+ans:1,exp:"Long arm jurisdiction extends personal jurisdiction to non-resident defendants who have had 'minimal contacts' with the jurisdiction."},
+{ch:"Civil Litigation",cc:"#085041",cb:"#d8f5ee",
+q:"Under FRCP 4(m), a plaintiff has how many days to serve the complaint and summons on the defendant?",
+opts:["21 days","30 days","60 days","90 days"],
+ans:3,exp:"FRCP 4(m) requires service of the complaint and summons within 90 days of filing."},
+{ch:"Civil Litigation",cc:"#085041",cb:"#d8f5ee",
+q:"Which Rule 12(b) motion is MOST commonly tested and argues the complaint fails to state a valid legal claim?",
+opts:["12(b)(1) — lack of subject matter jurisdiction","12(b)(3) — improper venue","12(b)(6) — failure to state a claim","12(b)(7) — failure to join a party"],
+ans:2,exp:"12(b)(6) — Failure to state a claim — is the most tested Rule 12 motion. It argues that even if all of the plaintiff's facts are true, there is no legal basis for the lawsuit."},
+{ch:"Civil Litigation",cc:"#085041",cb:"#d8f5ee",
+q:"If a party fails to respond to a Request for Admissions within 30 days, the matters are:",
+opts:["Deemed objected to","Referred to a magistrate judge","Automatically admitted","Subject to a motion to compel"],
+ans:2,exp:"Under FRCP 36, failure to respond to a Request for Admissions within 30 days means the matters are automatically admitted."},
+{ch:"Civil Litigation",cc:"#085041",cb:"#d8f5ee",
+q:"Which discovery tool is the ONLY one that can be used against non-parties (witnesses)?",
+opts:["Interrogatories","Request for Production","Request for Admissions","Depositions"],
+ans:3,exp:"Depositions (FRCP 30) are the only discovery tool that can compel a non-party to provide testimony, via a subpoena under Rule 45."},
+{ch:"Civil Litigation",cc:"#085041",cb:"#d8f5ee",
+q:"Which motion, filed BEFORE trial, asks the court to exclude specific evidence from being introduced at trial?",
+opts:["Motion for Summary Judgment","Motion in Limine","Motion for Directed Verdict","Motion for JNOV"],
+ans:1,exp:"A Motion in Limine is filed before trial to exclude specific evidence, a witness, or a topic from being introduced."},
+{ch:"Civil Litigation",cc:"#085041",cb:"#d8f5ee",
+q:"The harshest sanction a court can impose for failure to cooperate with discovery under FRCP 37 is:",
+opts:["Payment of opposing party's attorney fees","Striking the pleadings","Contempt of court","Dismissal of the case"],
+ans:3,exp:"Under FRCP 37, sanctions for discovery abuse range from payment of fees up to the harshest sanction — dismissal of the case (for plaintiff) or default judgment (against defendant)."},
+{ch:"Professional Ethics",cc:"#993556",cb:"#fdeef5",
+q:"A paralegal tells a client, 'Based on the facts you've described, I think you have a strong negligence claim.' This is most likely:",
+opts:["Acceptable — paralegal may communicate case status","Unauthorized Practice of Law","Acceptable if the attorney later reviews it","A violation of Canon 6 (confidentiality)"],
+ans:1,exp:"Telling a client they have a 'strong negligence claim' applies law to specific facts — that is legal advice and constitutes UPL."},
+{ch:"Professional Ethics",cc:"#993556",cb:"#fdeef5",
+q:"Under NALA Canon 4, a paralegal is REQUIRED to:",
+opts:["Sign all court filings on behalf of the supervising attorney","Disclose their status as a paralegal at the outset of any professional relationship","Set their own billing rates","Accept cases independently if the attorney is unavailable"],
+ans:1,exp:"Canon 4 requires a paralegal to identify themselves as a paralegal — not an attorney — at the outset of any professional relationship, and to correct any misidentification."},
+{ch:"Professional Ethics",cc:"#993556",cb:"#fdeef5",
+q:"Which of the following is NOT an example of unauthorized practice of law by a paralegal?",
+opts:["Giving a client legal advice about their case strategy","Setting the fee for a new client matter","Drafting a contract under attorney supervision","Establishing an attorney-client relationship"],
+ans:2,exp:"Drafting legal documents under attorney supervision is a task paralegals CAN perform. Giving legal advice, setting fees, and establishing attorney-client relationships are all UPL."},
+{ch:"Professional Ethics",cc:"#993556",cb:"#fdeef5",
+q:"In Hodge v. Urfa-Sexton, the primary lesson regarding conflicts of interest is:",
+opts:["Ethical walls are always sufficient to cure any conflict","Conflicts must be disclosed immediately upon discovery — delay risks firm disqualification","A paralegal who worked on a case is always disqualified from the new firm","Conflicts only matter for attorneys, not paralegals"],
+ans:1,exp:"Hodge v. Urfa-Sexton stands for the proposition that conflicts must be disclosed IMMEDIATELY. The paralegal and firm waited months to disclose, resulting in a motion to disqualify."},
+{ch:"Professional Ethics",cc:"#993556",cb:"#fdeef5",
+q:"Which is BROADER in scope — attorney-client privilege or confidentiality?",
+opts:["Attorney-client privilege — covers all information about the client","Confidentiality — covers all information relating to the representation regardless of source","They are identical in scope","Attorney-client privilege — it never expires"],
+ans:1,exp:"Confidentiality (ABA Rule 1.6) is BROADER. It covers all information relating to the representation regardless of source. Attorney-client privilege only protects communications between attorney and client made for the purpose of legal advice."},
+{ch:"Contract Law",cc:"#854F0B",cb:"#fef0d8",
+q:"Under the UCC's Statute of Frauds, written contracts are required for goods valued at:",
+opts:["$250 or more","$500 or more","$1,000 or more","$5,000 or more"],
+ans:1,exp:"Under UCC Article 2, contracts for the sale of goods valued at $500 or more must be in writing to be enforceable under the Statute of Frauds (MY LEGS — Goods)."},
+{ch:"Contract Law",cc:"#854F0B",cb:"#fef0d8",
+q:"Under the Common Law Mirror Image Rule, what happens when an offeree changes even one term of the offer?",
+opts:["The acceptance is still valid with the new terms added","A binding contract forms on the offeror's original terms","The purported acceptance becomes a counteroffer and terminates the original offer","The court picks whichever set of terms is more reasonable"],
+ans:2,exp:"Under the Common Law Mirror Image Rule, acceptance must exactly match the offer. Any change — even minor — constitutes a rejection of the original offer and a new counteroffer."},
+{ch:"Contract Law",cc:"#854F0B",cb:"#fef0d8",
+q:"A breach so severe that it renders the entire contract pointless is called a:",
+opts:["Minor breach","Anticipatory repudiation","Material breach","Partial performance"],
+ans:2,exp:"A material breach is a failure so significant that it defeats the purpose of the contract. The non-breaching party is excused from further performance AND entitled to full damages."},
+{ch:"Contract Law",cc:"#854F0B",cb:"#fef0d8",
+q:"Which third-party contract arrangement completely releases the original party from all obligations?",
+opts:["Assignment","Delegation","Novation","Subrogation"],
+ans:2,exp:"Novation transfers ALL rights AND duties to a new party, with the consent of all parties, and completely releases the original party from further obligation. Assignment transfers rights only; delegation transfers duties only."},
+{ch:"Torts",cc:"#A32D2D",cb:"#fff0f0",
+q:"The doctrine of Res Ipsa Loquitur applies when:",
+opts:["The defendant admits negligence","An accident wouldn't normally occur without negligence and the defendant controlled the situation","The plaintiff cannot afford an expert witness","The defendant had a prior history of negligence"],
+ans:1,exp:"Res Ipsa Loquitur allows an inference of negligence when (1) the accident wouldn't normally occur without negligence, AND (2) the defendant had exclusive control."},
+{ch:"Torts",cc:"#A32D2D",cb:"#fff0f0",
+q:"Under the Eggshell Skull Rule, a defendant who injures a plaintiff with an unusually fragile condition is:",
+opts:["Liable only for the degree of injury a 'normal' person would have suffered","Not liable because the injury was unforeseeable","Fully liable for all damages, even those made worse by the plaintiff's pre-existing condition","Entitled to a reduction in damages proportional to the plaintiff's fragility"],
+ans:2,exp:"The Eggshell Skull Rule holds that you take the plaintiff as you find them. If the plaintiff's pre-existing condition makes injuries worse than expected, the defendant is STILL fully liable."},
+{ch:"Torts",cc:"#A32D2D",cb:"#fff0f0",
+q:"For strict liability to apply to a product, it must be:",
+opts:["Manufactured by a large corporation","Sold at retail rather than wholesale","Unreasonably dangerous AND the defect must have existed when it left the defendant's control","Proven to have caused injury due to negligent manufacturing only"],
+ans:2,exp:"Products liability strict liability requires that the product was in a defective condition, unreasonably dangerous, and that the defect existed when it left the defendant's control."},
+{ch:"Torts",cc:"#A32D2D",cb:"#fff0f0",
+q:"Respondeat Superior holds an employer liable for an employee's tort. This doctrine applies when the employee's act was committed:",
+opts:["At any time, including personal errands","Within the course and scope of employment","Only during regular business hours","With the employer's explicit knowledge and approval"],
+ans:1,exp:"Respondeat Superior (vicarious liability) holds an employer liable for employee torts committed WITHIN the course and scope of employment. It does NOT apply to independent contractors or to acts outside employment scope."},
+{ch:"Corporate & Commercial Law",cc:"#3B6D11",cb:"#e8f5d8",
+q:"An S-Corporation is different from a C-Corporation primarily because:",
+opts:["S-Corps have unlimited shareholders","S-Corps are subject to double taxation","S-Corps have pass-through taxation (taxed like a partnership)","S-Corps can have foreign shareholders"],
+ans:2,exp:"S-Corps have PASS-THROUGH taxation — income passes through to shareholders and is taxed only once at the individual level. C-Corps face double taxation. S-Corps are also limited to 100 U.S. shareholders and one class of stock."},
+{ch:"Corporate & Commercial Law",cc:"#3B6D11",cb:"#e8f5d8",
+q:"The Business Judgment Rule protects directors who:",
+opts:["Made business decisions that turned out to be profitable","Made decisions in good faith, with due care, and in the honest belief it was in the corporation's best interest","Were unaware of key facts relevant to their decision","Acted in their own personal financial interest"],
+ans:1,exp:"The Business Judgment Rule protects directors from liability for bad decisions IF they acted in good faith, with due care (were reasonably informed), and in the honest belief the decision was in the corporation's best interest."},
+{ch:"Corporate & Commercial Law",cc:"#3B6D11",cb:"#e8f5d8",
+q:"Shareholders of a corporation elect:",
+opts:["Corporate officers","The registered agent","The Board of Directors","The corporation's legal counsel"],
+ans:2,exp:"Shareholders elect the Board of Directors. The Board of Directors in turn appoints/elects the officers. Shareholders do NOT elect officers directly."},
+{ch:"Corporate & Commercial Law",cc:"#3B6D11",cb:"#e8f5d8",
+q:"Two competing airlines merging would be classified as what type of merger?",
+opts:["Vertical merger","Conglomerate merger","Hostile takeover","Horizontal merger"],
+ans:3,exp:"A horizontal merger involves two businesses in the SAME market offering similar products or services. Two competing airlines are direct horizontal competitors."},
+{ch:"Real Estate & Property",cc:"#0C447C",cb:"#ddeeff",
+q:"In joint tenancy, when one co-owner dies, their share:",
+opts:["Passes to their heirs according to their will","Is divided equally among the remaining joint tenants automatically","Goes through probate before transferring","Is sold and the proceeds distributed to heirs"],
+ans:1,exp:"Joint tenancy includes the RIGHT OF SURVIVORSHIP — when one joint tenant dies, their share passes AUTOMATICALLY to the surviving joint tenants. This bypasses probate entirely and does not go through the deceased's will."},
+{ch:"Real Estate & Property",cc:"#0C447C",cb:"#ddeeff",
+q:"Which type of deed provides the MOST protection for the buyer by warranting title against ALL defects?",
+opts:["Special Warranty Deed","Quitclaim Deed","General Warranty Deed","Sheriff's Deed"],
+ans:2,exp:"A General Warranty Deed warrants title against ALL defects — even those arising BEFORE the grantor owned the property. Special Warranty Deed only covers the grantor's ownership period. Quitclaim Deed makes no warranties at all."},
+{ch:"Real Estate & Property",cc:"#0C447C",cb:"#ddeeff",
+q:"Constructive eviction occurs when:",
+opts:["A landlord physically removes a tenant's belongings","A landlord's action or failure to act substantially interferes with the tenant's right to enjoy the premises","A tenant stops paying rent without notice","A landlord obtains a court order to remove a tenant"],
+ans:1,exp:"Constructive eviction occurs when the landlord's action OR failure to act (e.g., failing to provide heat or water) substantially interferes with the tenant's right to enjoy the premises, allowing the tenant to legally vacate."},
+{ch:"Estate Planning & Probate",cc:"#3C3489",cb:"#eeeeff",
+q:"When a person dies intestate (without a will), their estate is administered by:",
+opts:["An executor named in the will","An administrator appointed by the court","The trustee of a living trust","The personal representative named by the family"],
+ans:1,exp:"When someone dies intestate (without a will), the court appoints an ADMINISTRATOR. If there IS a valid will (testate), an EXECUTOR (named in the will) administers the estate."},
+{ch:"Estate Planning & Probate",cc:"#3C3489",cb:"#eeeeff",
+q:"Which of the following documents becomes INOPERABLE upon the death of the person who created it?",
+opts:["A last will and testament","An irrevocable trust","A power of attorney","A testamentary trust"],
+ans:2,exp:"A Power of Attorney becomes inoperable upon death — it only authorizes acts during the grantor's lifetime. Wills and trusts ACTIVATE (or continue) at death."},
+{ch:"Estate Planning & Probate",cc:"#3C3489",cb:"#eeeeff",
+q:"The primary purpose of an inter vivos (living) trust is to:",
+opts:["Reduce income taxes during the trustor's lifetime","Provide for distribution of property to minors only","Avoid probate and transfer assets outside the court process","Ensure the trustor's creditors cannot reach their assets"],
+ans:2,exp:"The primary purpose of a living (inter vivos) trust is to AVOID PROBATE — assets in the trust transfer directly to beneficiaries outside the court process upon the trustor's death."},
+{ch:"Criminal Law & Procedure",cc:"#534AB7",cb:"#eeeeff",
+q:"The Miranda warning is based on which Constitutional Amendment?",
+opts:["Fourth Amendment","Fifth Amendment","Sixth Amendment","Eighth Amendment"],
+ans:1,exp:"Miranda v. Arizona (1966) was decided based on the FIFTH AMENDMENT privilege against self-incrimination. Miranda warnings must be given before custodial interrogation to protect this right."},
+{ch:"Criminal Law & Procedure",cc:"#534AB7",cb:"#eeeeff",
+q:"Burglary at common law requires breaking and entering into a dwelling. Which additional element is also required?",
+opts:["The act must occur in daylight","The perpetrator must be armed","The entry must occur at nighttime with intent to commit a felony inside","At least two perpetrators must be involved"],
+ans:2,exp:"Common law burglary requires: (1) breaking and entering, (2) into a dwelling, (3) at NIGHTTIME, (4) with intent to commit a felony inside. All four elements must be present."},
+{ch:"Criminal Law & Procedure",cc:"#534AB7",cb:"#eeeeff",
+q:"The entrapment defense is valid when:",
+opts:["A private citizen convinced the defendant to commit the crime","The defendant was predisposed to commit the crime before police involvement","The criminal design originated with law enforcement AND the defendant was not predisposed to commit it","The defendant was intoxicated at the time of the crime"],
+ans:2,exp:"Entrapment requires: (1) the criminal design ORIGINATED with law enforcement officers, AND (2) the defendant was NOT predisposed to commit the crime. Private citizens cannot entrap."},
+{ch:"Bankruptcy",cc:"#444",cb:"#f5f4f0",
+q:"Which Chapter of the Bankruptcy Code is NEVER assigned a trustee?",
+opts:["Chapter 7","Chapter 9","Chapter 11","Chapter 13"],
+ans:1,exp:"Chapter 9 (municipal bankruptcy) is the ONLY chapter where a trustee is NEVER appointed. The municipality itself develops a plan for adjusting debts under court supervision."},
+{ch:"Bankruptcy",cc:"#444",cb:"#f5f4f0",
+q:"Which of the following debts CANNOT be discharged in bankruptcy?",
+opts:["Credit card debt","Medical bills","Child support and alimony","Personal loans from a bank"],
+ans:2,exp:"Child support and alimony are NEVER dischargeable in any chapter of bankruptcy. The automatic stay also does NOT stop collection of domestic support obligations."}
+];
+
+let idx=0,score=0,answered=false,timerInterval=null,timeLeft=72*60,untimed=false;
+let chScores={},userAnswers=[],shuffled=[];
+
+function shuffle(a){return [...a].sort(()=>Math.random()-.5);}
+
+function startExam(noTimer){
+  untimed=noTimer;shuffled=shuffle(QS);idx=0;score=0;answered=false;userAnswers=[];chScores={};
+  shuffled.forEach(q=>{if(!chScores[q.ch])chScores[q.ch]={got:0,total:0};chScores[q.ch].total++;});
+  show('quiz');renderQ();
+  if(!untimed){timeLeft=72*60;updateTimer();timerInterval=setInterval(()=>{timeLeft--;updateTimer();if(timeLeft<=0){clearInterval(timerInterval);endExam();}},1000);}
+  else document.getElementById('timer').textContent='Untimed';
+}
+
+function updateTimer(){
+  const m=Math.floor(timeLeft/60),s=timeLeft%60,t=document.getElementById('timer');
+  t.textContent=m+':'+(s<10?'0':'')+s;t.classList.toggle('warn',timeLeft<600);
+}
+
+function renderQ(){
+  const q=shuffled[idx];answered=false;
+  document.getElementById('q-counter').textContent='Q '+(idx+1)+' / '+shuffled.length;
+  document.getElementById('q-prog').style.width=((idx+1)/shuffled.length*100)+'%';
+  const cl=document.getElementById('q-ch-label');
+  cl.textContent=q.ch;cl.style.background=q.cb;cl.style.color=q.cc;cl.style.border='1px solid '+q.cc;
+  document.getElementById('q-text').textContent=q.q;
+  document.getElementById('q-feedback').style.display='none';
+  document.getElementById('btn-next').style.display='none';
+  const opts=document.getElementById('q-opts');
+  opts.innerHTML=q.opts.map((o,i)=>`<button class="opt" onclick="selectOpt(${i})">${String.fromCharCode(65+i)}. ${o}</button>`).join('');
+}
+
+function selectOpt(i){
+  if(answered)return;answered=true;
+  const q=shuffled[idx];
+  document.querySelectorAll('.opt').forEach((b,j)=>{
+    b.disabled=true;
+    if(j===q.ans)b.classList.add('correct');
+    else if(j===i&&i!==q.ans)b.classList.add('wrong');
+  });
+  const ok=i===q.ans;
+  if(ok){score++;chScores[q.ch].got++;}
+  userAnswers.push({q,chosen:i,correct:ok});
+  const fb=document.getElementById('q-feedback');
+  fb.textContent=(ok?'✓ Correct! ':'✗ Incorrect. ')+q.exp;
+  fb.style.background=ok?'#d8f5ee':'#fff0f0';fb.style.color=ok?'#085041':'#791F1F';
+  fb.style.border=ok?'1px solid #1D9E75':'1px solid #E24B4A';fb.style.display='block';
+  const nb=document.getElementById('btn-next');
+  nb.style.display='block';nb.textContent=idx+1<shuffled.length?'Next Question →':'See Results';
+}
+
+function nextQ(){
+  idx++;
+  if(idx>=shuffled.length)endExam();else renderQ();
+}
+
+function endExam(){
+  if(timerInterval)clearInterval(timerInterval);
+  show('results');renderResults();
+}
+
+function renderResults(){
+  const pct=Math.round(score/shuffled.length*100);
+  let grade,msg,col;
+  if(pct>=90){grade='Excellent!';msg='Outstanding — you are well-prepared for the CP exam.';col='#085041';}
+  else if(pct>=80){grade='Strong Pass';msg="Great work! Review your missed topics and you'll be exam-ready.";col='#27500A';}
+  else if(pct>=70){grade='Passing';msg="You're on the right track. Focus on the chapters you missed.";col='#633806';}
+  else{grade='Needs Review';msg='Go back through the visual guides for your weakest chapters and retake.';col='#791F1F';}
+  document.getElementById('score-hero').innerHTML=`<div class="score-big" style="color:${col}">${score}/${shuffled.length}</div><div class="score-pct" style="color:${col}">${pct}% — ${grade}</div><div class="score-msg">${msg}</div>`;
+  document.getElementById('ch-results').innerHTML=Object.entries(chScores).map(([ch,v])=>{
+    const p=v.total>0?Math.round(v.got/v.total*100):0;
+    const c=p>=80?'#1D9E75':p>=60?'#BA7517':'#E24B4A';
+    return `<div class="cr-card"><div class="cr-name">${ch}</div><div class="cr-bar-bg"><div class="cr-bar" style="width:${p}%;background:${c}"></div></div><div class="cr-score">${v.got}/${v.total} (${p}%)</div></div>`;
+  }).join('');
+}
+
+function toggleReview(){
+  const rs=document.getElementById('review-section');
+  rs.style.display=rs.style.display==='none'?'block':'none';
+  if(rs.style.display==='none')return;
+  const missed=userAnswers.filter(a=>!a.correct);
+  if(!missed.length){document.getElementById('review-list').innerHTML='<div style="padding:1rem;text-align:center;color:#085041;font-weight:600">🎉 No missed questions!</div>';return;}
+  document.getElementById('review-list').innerHTML=missed.map(a=>`<div class="rv-item"><div class="rv-q">${a.q.q}</div><div class="rv-row" style="color:#791F1F"><strong>Your answer:</strong> ${String.fromCharCode(65+a.chosen)}. ${a.q.opts[a.chosen]}</div><div class="rv-row" style="color:#085041"><strong>Correct answer:</strong> ${String.fromCharCode(65+a.q.ans)}. ${a.q.opts[a.q.ans]}</div><div class="rv-exp">${a.q.exp}</div></div>`).join('');
+}
+
+function retake(){if(timerInterval)clearInterval(timerInterval);show('start');}
+function show(id){document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));document.getElementById('s-'+id).classList.add('active');}
+</script>
+</body>
+</html>

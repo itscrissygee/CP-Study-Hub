@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ch 2: Civil Litigation — CP Exam Guide</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a1a;font-size:15px;padding:16px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.subtitle{font-size:13px;color:#666;margin-bottom:16px}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.pill{padding:5px 14px;border-radius:20px;border:1px solid #ddd;font-size:12px;cursor:pointer;background:#fff;color:#555;white-space:nowrap}
+.pill.active{background:#0F6E56;border-color:#0F6E56;color:#fff}
+.section{display:none}.section.active{display:block}
+.card{background:#fff;border-radius:10px;border:1px solid #e5e5e5;padding:14px;margin-bottom:10px}
+.card-title{font-size:13px;font-weight:600;margin-bottom:5px}
+.card-def{font-size:12px;color:#555;line-height:1.6}
+.trap{background:#fff0f0;border:1px solid #f5b0b0;border-radius:8px;padding:10px 14px;font-size:13px;color:#8b1a1a;margin-top:10px;line-height:1.5}
+.info{background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#555;margin-top:10px;line-height:1.6}
+.sec-title{font-size:17px;font-weight:600;margin-bottom:4px}
+.sec-sub{font-size:13px;color:#666;margin-bottom:16px;line-height:1.5}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;display:inline-block;margin-bottom:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tflow{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.tf-node{border-radius:8px;padding:10px 16px;width:100%;max-width:520px;border:1px solid #e5e5e5;background:#fff}
+.tf-arrow{width:2px;height:12px;background:#ddd;margin:0 auto}
+.tf-title{font-size:13px;font-weight:600;margin-bottom:3px}
+.tf-detail{font-size:12px;color:#555;line-height:1.5}
+.tf-rule{font-size:11px;color:#999;margin-top:4px}
+.r12-row{display:grid;grid-template-columns:80px 1fr;gap:10px;padding:10px 12px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;margin-bottom:6px;align-items:center}
+.r12-num{font-size:13px;font-weight:700}
+.r12-def{font-size:12px;color:#555;line-height:1.4}
+.disc-row{display:grid;grid-template-columns:1fr 1fr auto;gap:10px;padding:12px 14px;border-radius:8px;border:1px solid #e5e5e5;background:#fff;margin-bottom:6px;align-items:start}
+.disc-name{font-size:13px;font-weight:600;margin-bottom:2px}
+.disc-rule{font-size:11px;color:#999}
+.disc-def{font-size:12px;color:#555;line-height:1.5}
+.disc-badge{font-size:11px;padding:3px 8px;border-radius:20px;font-weight:600;white-space:nowrap;text-align:center}
+.mot-group{margin-bottom:16px}
+.mot-label{font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:#999;margin-bottom:8px}
+.mot-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.mot-card{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:11px 13px}
+.mot-name{font-size:13px;font-weight:600;margin-bottom:3px}
+.mot-def{font-size:12px;color:#555;line-height:1.4}
+.mot-who{font-size:11px;color:#999;margin-top:4px;font-style:italic}
+.burden-wrap{display:flex;gap:0;border-radius:10px;overflow:hidden;border:1px solid #e5e5e5;margin-bottom:12px}
+.burden-seg{flex:1;padding:14px 10px;text-align:center;border-right:1px solid #e5e5e5}
+.burden-seg:last-child{border-right:none}
+.burden-pct{font-size:22px;font-weight:700;margin-bottom:4px}
+.burden-name{font-size:12px;font-weight:600;margin-bottom:4px}
+.burden-use{font-size:11px;color:#666;line-height:1.4}
+.nums-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.num-card{background:#fff;border:1px solid #e5e5e5;border-radius:8px;padding:12px;text-align:center}
+.num-big{font-size:28px;font-weight:700;line-height:1;margin-bottom:4px}
+.num-label{font-size:11px;color:#666;line-height:1.4}
+.aff-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+</style>
+</head>
+<body>
+<h1>Chapter 2: Civil Litigation</h1>
+<div class="subtitle">CP Exam Study Guide · 15% of exam · Federal Rules of Civil Procedure (FRCP)</div>
+<div class="pills">
+  <button class="pill active" onclick="show('timeline')">Litigation Timeline</button>
+  <button class="pill" onclick="show('pleadings')">Pleadings</button>
+  <button class="pill" onclick="show('rule12')">Rule 12(b) Defenses</button>
+  <button class="pill" onclick="show('discovery')">Discovery</button>
+  <button class="pill" onclick="show('motions')">Motions</button>
+  <button class="pill" onclick="show('affirmative')">Affirmative Defenses</button>
+  <button class="pill" onclick="show('burden')">Burden of Proof</button>
+  <button class="pill" onclick="show('numbers')">Must-Know Numbers</button>
+</div>
+
+<!-- TIMELINE -->
+<div class="section active" id="s-timeline">
+<div class="sec-title">The Civil Litigation Lifecycle</div>
+<div class="sec-sub">Every civil case follows this flow. Know where each FRCP rule fits in the process.</div>
+<div class="tflow">
+  <div class="tf-node" style="border-color:#378ADD;background:#ddeeff"><div class="tf-title" style="color:#0C447C">1. Investigation &amp; Filing</div><div class="tf-detail" style="color:#185FA5">Attorney investigates, drafts complaint, files with clerk of court. Case number assigned. Filing fee paid.</div><div class="tf-rule">FRCP 3 — civil action commenced by filing complaint</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#1D9E75;background:#d8f5ee"><div class="tf-title" style="color:#085041">2. Service of Process</div><div class="tf-detail" style="color:#0F6E56">Complaint + Summons served on defendant within 90 days (FRCP 4(m)). Waiver of service → 60 days to answer (90 if outside U.S.).</div><div class="tf-rule">FRCP 4 — summons · FRCP 4(m) — 90 day deadline</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#BA7517;background:#fef0d8"><div class="tf-title" style="color:#633806">3. Defendant Responds</div><div class="tf-detail" style="color:#854F0B">Answer filed within 21 days of service. May assert affirmative defenses, counterclaims, crossclaims. Or file Rule 12(b) motion to dismiss.</div><div class="tf-rule">FRCP 7 — pleadings · FRCP 8 — defenses · FRCP 12 — motions</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#7F77DD;background:#eeeeff"><div class="tf-title" style="color:#3C3489">4. Scheduling Conference &amp; Order</div><div class="tf-detail" style="color:#534AB7">Court sets deadlines for discovery, motions, trial. Mandatory disclosures under FRCP 26(a) — parties share key info automatically.</div><div class="tf-rule">FRCP 16 — scheduling · FRCP 26 — mandatory disclosures</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#D4537E;background:#fdeef5"><div class="tf-title" style="color:#72243E">5. Discovery Phase</div><div class="tf-detail" style="color:#993556">Both parties gather information. Interrogatories, Depositions, Requests for Production, Requests for Admission, Physical/Mental Exams.</div><div class="tf-rule">FRCP 27-36 — formal discovery methods</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node"><div class="tf-title">6. Pre-Trial Motions &amp; Conference</div><div class="tf-detail">Summary Judgment (Rule 56), Motion in Limine, pretrial conference to narrow issues. Settlement discussions common here.</div><div class="tf-rule">FRCP 56 — summary judgment · FRCP 16 — pretrial conference</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#378ADD;background:#ddeeff"><div class="tf-title" style="color:#0C447C">7. Trial</div><div class="tf-detail" style="color:#185FA5">Voir Dire → Opening Statements → Plaintiff's Case → Motion for Directed Verdict → Defense Case → Closing → Jury Instructions → Verdict.</div><div class="tf-rule">Peremptory = no reason · Challenge for cause = bias/relationship</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#1D9E75;background:#d8f5ee"><div class="tf-title" style="color:#085041">8. Post-Trial Motions &amp; Appeal</div><div class="tf-detail" style="color:#0F6E56">Motion for New Trial, JNOV, or Appeal to Circuit Court. Enforcement of judgment under FRCP 68.</div></div>
+</div>
+</div>
+
+<!-- PLEADINGS -->
+<div class="section" id="s-pleadings">
+<div class="sec-title">Pleadings — FRCP 7</div>
+<div class="sec-sub">Formal documents that define what the case is about. Know what each one is and who files it.</div>
+<div class="card" style="border-color:#378ADD;background:#ddeeff"><span class="badge" style="background:#185FA5;color:#fff">FRCP 8(a)</span><div class="card-title" style="color:#0C447C">Complaint</div><div class="card-def" style="color:#185FA5">Filed by Plaintiff. Must contain: (1) short and plain statement of jurisdiction, (2) statement of the claim, (3) demand for relief. Begins the lawsuit.</div></div>
+<div class="card" style="border-color:#1D9E75;background:#d8f5ee"><span class="badge" style="background:#0F6E56;color:#fff">FRCP 8(b)</span><div class="card-title" style="color:#085041">Answer</div><div class="card-def" style="color:#0F6E56">Filed by Defendant. Must admit or deny each allegation. May raise affirmative defenses. Filed within 21 days of service.</div></div>
+<div class="card" style="border-color:#BA7517;background:#fef0d8"><span class="badge" style="background:#854F0B;color:#fff">FRCP 13</span><div class="card-title" style="color:#633806">Counterclaim</div><div class="card-def" style="color:#854F0B">Defendant's claim AGAINST the Plaintiff. Compulsory if from same transaction (must file or lose it). Permissive if unrelated.</div></div>
+<div class="card" style="border-color:#7F77DD;background:#eeeeff"><span class="badge" style="background:#534AB7;color:#fff">FRCP 13(g)</span><div class="card-title" style="color:#3C3489">Crossclaim</div><div class="card-def" style="color:#534AB7">Claim against a CO-PARTY (co-defendant or co-plaintiff). Must arise from same transaction. Always permissive — never compulsory.</div></div>
+<div class="card" style="border-color:#D4537E;background:#fdeef5"><span class="badge" style="background:#993556;color:#fff">FRCP 14</span><div class="card-title" style="color:#72243E">Third-Party Complaint</div><div class="card-def" style="color:#993556">Defendant brings in a new party who may be liable. Must get court permission if filed more than 14 days after serving Answer.</div></div>
+<div class="card"><span class="badge" style="background:#eee;color:#555">FRCP 15</span><div class="card-title">Amended Pleading</div><div class="card-def">May amend once as a matter of course within 21 days of serving it. After that, requires consent or court leave.</div></div>
+<div class="info"><strong>FRCP 1 purpose:</strong> "To secure the just, speedy, and inexpensive determination of every action and proceeding."</div>
+</div>
+
+<!-- RULE 12(b) -->
+<div class="section" id="s-rule12">
+<div class="sec-title">Rule 12(b) — The 7 Defenses</div>
+<div class="sec-sub">Grounds a defendant can use to challenge a complaint before answering. Know all 7 by number.</div>
+<div class="r12-row" style="border-color:#E24B4A;background:#fff0f0"><div class="r12-num" style="color:#A32D2D">12(b)(1)</div><div class="r12-def">Lack of <strong>subject matter jurisdiction</strong> — court cannot hear this type of case</div></div>
+<div class="r12-row" style="border-color:#BA7517;background:#fef0d8"><div class="r12-num" style="color:#633806">12(b)(2)</div><div class="r12-def">Lack of <strong>personal jurisdiction</strong> — court has no authority over this defendant</div></div>
+<div class="r12-row" style="border-color:#7F77DD;background:#eeeeff"><div class="r12-num" style="color:#3C3489">12(b)(3)</div><div class="r12-def"><strong>Improper venue</strong> — wrong geographic location for this case</div></div>
+<div class="r12-row" style="border-color:#378ADD;background:#ddeeff"><div class="r12-num" style="color:#185FA5">12(b)(4)</div><div class="r12-def"><strong>Insufficient process</strong> — something wrong with the summons itself</div></div>
+<div class="r12-row" style="border-color:#1D9E75;background:#d8f5ee"><div class="r12-num" style="color:#085041">12(b)(5)</div><div class="r12-def"><strong>Insufficient service of process</strong> — summons wasn't properly delivered</div></div>
+<div class="r12-row" style="border-color:#E24B4A;background:#fff0f0"><div class="r12-num" style="color:#A32D2D">12(b)(6) ⭐</div><div class="r12-def"><strong>Failure to state a claim</strong> upon which relief can be granted — MOST TESTED! Even if facts are true, no legal basis for the lawsuit.</div></div>
+<div class="r12-row"><div class="r12-num" style="color:#444">12(b)(7)</div><div class="r12-def">Failure to join a <strong>necessary party</strong> under Rule 19</div></div>
+<div class="trap"><strong>12(b)(6)</strong> is the most tested Rule 12 motion — failure to state a claim. The defendant argues that even if everything the plaintiff says is true, there's still no legal basis to win.</div>
+</div>
+
+<!-- DISCOVERY -->
+<div class="section" id="s-discovery">
+<div class="sec-title">Discovery — FRCP 27–36</div>
+<div class="sec-sub">Gathering information before trial. No surprise evidence. Know who can use each tool and the key limits.</div>
+<div class="disc-row" style="border-color:#378ADD;background:#ddeeff">
+  <div><div class="disc-name" style="color:#0C447C">Interrogatories</div><div class="disc-rule">FRCP 33</div></div>
+  <div class="disc-def" style="color:#185FA5">Written questions sent to opposing party, answered under oath in writing. Parties only (not witnesses). Respond within 30 days.</div>
+  <div class="disc-badge" style="background:#185FA5;color:#fff">25 max<br>Parties only</div>
+</div>
+<div class="disc-row" style="border-color:#1D9E75;background:#d8f5ee">
+  <div><div class="disc-name" style="color:#085041">Depositions</div><div class="disc-rule">FRCP 30-31</div></div>
+  <div class="disc-def" style="color:#0F6E56">Oral testimony under oath, recorded. The ONLY discovery tool usable on non-parties (via subpoena under Rule 45).</div>
+  <div class="disc-badge" style="background:#0F6E56;color:#fff">Parties +<br>Non-parties</div>
+</div>
+<div class="disc-row" style="border-color:#BA7517;background:#fef0d8">
+  <div><div class="disc-name" style="color:#633806">Request for Production</div><div class="disc-rule">FRCP 34</div></div>
+  <div class="disc-def" style="color:#854F0B">Request for documents, ESI, tangible evidence, or right to inspect property. Respond within 30 days. Parties only.</div>
+  <div class="disc-badge" style="background:#854F0B;color:#fff">Parties only<br>30 days</div>
+</div>
+<div class="disc-row" style="border-color:#E24B4A;background:#fff0f0">
+  <div><div class="disc-name" style="color:#791F1F">Requests for Admissions</div><div class="disc-rule">FRCP 36</div></div>
+  <div class="disc-def" style="color:#A32D2D"><strong>CRITICAL:</strong> If no response within 30 days → automatically ADMITTED. No takebacks. Parties only.</div>
+  <div class="disc-badge" style="background:#E24B4A;color:#fff">30 days or<br>ADMITTED!</div>
+</div>
+<div class="disc-row" style="border-color:#7F77DD;background:#eeeeff">
+  <div><div class="disc-name" style="color:#3C3489">Physical/Mental Exam</div><div class="disc-rule">FRCP 35</div></div>
+  <div class="disc-def" style="color:#534AB7">Court can order a party to undergo physical or mental exam. Requires court order — must show good cause.</div>
+  <div class="disc-badge" style="background:#534AB7;color:#fff">Court order<br>required</div>
+</div>
+<div class="trap"><strong>Sanctions (FRCP 37):</strong> Failure to cooperate with discovery → sanctions from payment of fees → striking pleadings → dismissal of case (harshest). | <strong>Depositions only</strong> can compel non-parties (via subpoena).</div>
+</div>
+
+<!-- MOTIONS -->
+<div class="section" id="s-motions">
+<div class="sec-title">Key Motions</div>
+<div class="sec-sub">Written requests asking the court to take action. Opposing party has 21 days to respond.</div>
+<div class="mot-group">
+  <div class="mot-label">Pre-Trial</div>
+  <div class="mot-grid">
+    <div class="mot-card" style="border-color:#378ADD;background:#ddeeff"><div class="mot-name" style="color:#0C447C">Motion to Dismiss (12(b)(6))</div><div class="mot-def" style="color:#185FA5">Complaint fails to state a valid legal claim.</div><div class="mot-who">Filed by: Defendant</div></div>
+    <div class="mot-card" style="border-color:#1D9E75;background:#d8f5ee"><div class="mot-name" style="color:#085041">Summary Judgment (Rule 56)</div><div class="mot-def" style="color:#0F6E56">No genuine dispute of material fact — judgment as a matter of law without trial.</div><div class="mot-who">Filed by: Either party</div></div>
+    <div class="mot-card" style="border-color:#BA7517;background:#fef0d8"><div class="mot-name" style="color:#633806">Motion in Limine</div><div class="mot-def" style="color:#854F0B">Exclude specific evidence or witness from trial. Filed before trial begins.</div><div class="mot-who">Filed by: Either party</div></div>
+    <div class="mot-card"><div class="mot-name">Motion for Default Judgment</div><div class="mot-def">Defendant failed to respond to the complaint. Court enters judgment for plaintiff.</div><div class="mot-who">Filed by: Plaintiff</div></div>
+  </div>
+</div>
+<div class="mot-group">
+  <div class="mot-label">Trial Motions</div>
+  <div class="mot-grid">
+    <div class="mot-card" style="border-color:#D4537E;background:#fdeef5"><div class="mot-name" style="color:#72243E">Motion for Directed Verdict</div><div class="mot-def" style="color:#993556">Plaintiff failed to prove all material allegations — made after plaintiff's case-in-chief.</div><div class="mot-who">Filed by: Defendant</div></div>
+    <div class="mot-card"><div class="mot-name">Motion to Strike</div><div class="mot-def">Delete part of a pleading or remove testimony from the trial record.</div><div class="mot-who">Filed by: Either party</div></div>
+  </div>
+</div>
+<div class="mot-group">
+  <div class="mot-label">Post-Trial</div>
+  <div class="mot-grid">
+    <div class="mot-card" style="border-color:#1D9E75;background:#d8f5ee"><div class="mot-name" style="color:#085041">Motion for New Trial</div><div class="mot-def" style="color:#0F6E56">Set aside verdict and hold new trial — based on errors, jury misconduct, or new evidence.</div><div class="mot-who">Filed by: Losing party</div></div>
+    <div class="mot-card" style="border-color:#378ADD;background:#ddeeff"><div class="mot-name" style="color:#0C447C">JNOV / Judgment NOV</div><div class="mot-def" style="color:#185FA5">Asks judge to reverse jury's decision because no reasonable jury could have reached it.</div><div class="mot-who">Filed by: Losing party</div></div>
+  </div>
+</div>
+</div>
+
+<!-- AFFIRMATIVE DEFENSES -->
+<div class="section" id="s-affirmative">
+<div class="sec-title">Affirmative Defenses — FRCP 8</div>
+<div class="sec-sub">Facts that defeat or mitigate plaintiff's claim — even if plaintiff's allegations are true. Defendant bears the burden of proving these.</div>
+<div class="aff-grid">
+  <div class="card" style="border-color:#E24B4A;background:#fff0f0"><div class="card-title" style="color:#A32D2D">Statute of Limitations</div><div class="card-def">Plaintiff filed too late — after the legally allowed time period.</div></div>
+  <div class="card" style="border-color:#378ADD;background:#ddeeff"><div class="card-title" style="color:#0C447C">Res Judicata</div><div class="card-def">The controversy was already decided by another court (claim preclusion).</div></div>
+  <div class="card" style="border-color:#1D9E75;background:#d8f5ee"><div class="card-title" style="color:#085041">Statute of Frauds</div><div class="card-def">The contract is not in writing as required by law.</div></div>
+  <div class="card" style="border-color:#BA7517;background:#fef0d8"><div class="card-title" style="color:#633806">Assumption of the Risk</div><div class="card-def">Plaintiff was informed of potential risks and voluntarily consented to proceed.</div></div>
+  <div class="card" style="border-color:#7F77DD;background:#eeeeff"><div class="card-title" style="color:#3C3489">Contributory / Comparative Negligence</div><div class="card-def">Plaintiff was also at fault. Contributory = complete bar. Comparative = reduces damages.</div></div>
+  <div class="card" style="border-color:#D4537E;background:#fdeef5"><div class="card-title" style="color:#72243E">Duress</div><div class="card-def">Defendant was coerced or forced into the act.</div></div>
+  <div class="card"><div class="card-title">Failure to Mitigate</div><div class="card-def">Plaintiff failed to take reasonable steps to reduce their own losses.</div></div>
+  <div class="card"><div class="card-title">Setoff</div><div class="card-def">Reduces plaintiff's claim but does not cancel it entirely.</div></div>
+</div>
+<div class="trap"><strong>Exam trap:</strong> Respondeat Superior is NOT an affirmative defense — it's a liability doctrine holding employers responsible for employees' acts within scope of employment.</div>
+</div>
+
+<!-- BURDEN OF PROOF -->
+<div class="section" id="s-burden">
+<div class="sec-title">Burden of Proof Standards</div>
+<div class="sec-sub">Different cases require different levels of certainty. Know which standard applies to civil vs. criminal.</div>
+<div class="burden-wrap">
+  <div class="burden-seg" style="background:#d8f5ee"><div class="burden-pct" style="color:#085041">51%+</div><div class="burden-name" style="color:#085041">Preponderance of Evidence</div><div class="burden-use" style="color:#0F6E56">Most civil cases. "More likely than not." Scale tips even slightly.</div></div>
+  <div class="burden-seg" style="background:#fef0d8"><div class="burden-pct" style="color:#633806">~75%</div><div class="burden-name" style="color:#633806">Clear &amp; Convincing</div><div class="burden-use" style="color:#854F0B">Some civil cases — fraud, termination of parental rights.</div></div>
+  <div class="burden-seg" style="background:#fff0f0"><div class="burden-pct" style="color:#791F1F">~95%+</div><div class="burden-name" style="color:#791F1F">Beyond a Reasonable Doubt</div><div class="burden-use" style="color:#A32D2D">Criminal cases ONLY. No significant doubt remains.</div></div>
+</div>
+<div class="info"><strong>Voir Dire:</strong> Jury selection. Challenge for cause = bias/relationship (unlimited). Peremptory challenge = no reason needed (limited). Cannot strike jurors by race (Batson v. Kentucky).</div>
+</div>
+
+<!-- NUMBERS -->
+<div class="section" id="s-numbers">
+<div class="sec-title">Must-Know Numbers &amp; Deadlines</div>
+<div class="sec-sub">These specific numbers appear directly in exam questions. Memorize every one.</div>
+<div class="nums-grid">
+  <div class="num-card"><div class="num-big" style="color:#185FA5">25</div><div class="num-label">Max interrogatories per party — FRCP 33</div></div>
+  <div class="num-card"><div class="num-big" style="color:#0F6E56">30</div><div class="num-label">Days to respond to interrogatories, RFPs &amp; admissions</div></div>
+  <div class="num-card"><div class="num-big" style="color:#E24B4A">30</div><div class="num-label">Days to respond to RFAs — or facts AUTO-ADMITTED</div></div>
+  <div class="num-card"><div class="num-big" style="color:#854F0B">21</div><div class="num-label">Days to file Answer after being served</div></div>
+  <div class="num-card"><div class="num-big" style="color:#534AB7">60</div><div class="num-label">Days to answer if defendant waived service</div></div>
+  <div class="num-card"><div class="num-big" style="color:#185FA5">90</div><div class="num-label">Days plaintiff has to serve complaint + summons — FRCP 4(m)</div></div>
+  <div class="num-card"><div class="num-big" style="color:#0F6E56">21</div><div class="num-label">Days opposing party has to respond to a motion</div></div>
+  <div class="num-card"><div class="num-big" style="color:#993556">90</div><div class="num-label">Days to file motion to substitute after notification of a party's death</div></div>
+  <div class="num-card"><div class="num-big" style="color:#BA7517">$75K</div><div class="num-label">Amount in controversy must EXCEED for diversity jurisdiction</div></div>
+</div>
+<div class="trap"><strong>Top traps:</strong> (1) RFAs with no response in 30 days = automatically ADMITTED. (2) Depositions are the ONLY discovery tool for non-parties. (3) 12(b)(6) is the most tested Rule 12 defense. (4) Harshest FRCP 37 sanction = dismissal.</div>
+</div>
+
+<script>
+function show(id){
+  document.querySelectorAll('.section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('.pill').forEach(p=>p.classList.remove('active'));
+  document.getElementById('s-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>

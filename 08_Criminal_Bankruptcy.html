@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Ch 5+10: Criminal Law + Bankruptcy — CP Exam</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;background:#f8f7f4;color:#1a1a1a;font-size:15px;padding:16px}
+h1{font-size:20px;font-weight:600;margin-bottom:4px}
+.sub{font-size:13px;color:#666;margin-bottom:16px}
+.ch-tabs{display:flex;gap:8px;margin-bottom:16px}
+.ch-tab{padding:8px 18px;border-radius:8px;border:1px solid #ddd;font-size:13px;font-weight:600;cursor:pointer;background:#fff;color:#555}
+.ch-tab.active{background:#3C3489;color:#fff;border-color:#3C3489}
+.pills{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.pill{padding:5px 14px;border-radius:20px;border:1px solid #ddd;font-size:12px;cursor:pointer;background:#fff;color:#555;white-space:nowrap}
+.chapter{display:none}.chapter.active{display:block}
+.section{display:none}.section.active{display:block}
+.sec-title{font-size:17px;font-weight:600;margin-bottom:4px}
+.sec-sub{font-size:13px;color:#666;margin-bottom:14px;line-height:1.5}
+.trap{background:#fff0f0;border:1px solid #f5b0b0;border-radius:8px;padding:10px 14px;font-size:13px;color:#8b1a1a;margin-top:10px;line-height:1.5}
+.tip{background:#fef0d8;border:1px solid #e8a020;border-radius:8px;padding:10px 14px;font-size:13px;color:#633806;margin-top:10px;line-height:1.5}
+.info{background:#f5f5f5;border-radius:8px;padding:10px 14px;font-size:13px;color:#555;margin-top:10px;line-height:1.6}
+.card{background:#fff;border-radius:10px;border:1px solid #e5e5e5;padding:13px;margin-bottom:8px}
+.card-title{font-size:13px;font-weight:600;margin-bottom:4px}
+.card-def{font-size:12px;color:#555;line-height:1.5}
+.badge{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;display:inline-block;margin-bottom:5px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.elem-row{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.elem-card{border-radius:10px;border:1px solid #e5e5e5;padding:14px;text-align:center}
+.elem-letter{font-size:32px;font-weight:700;line-height:1;margin-bottom:4px}
+.elem-word{font-size:13px;font-weight:600;margin-bottom:6px}
+.elem-def{font-size:12px;line-height:1.5;text-align:left}
+.amend-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.amend-card{border-radius:8px;padding:12px;border:1px solid #e5e5e5;background:#fff;display:flex;gap:10px}
+.amend-num{font-size:22px;font-weight:700;flex-shrink:0;line-height:1}
+.amend-title{font-size:12px;font-weight:600;margin-bottom:2px}
+.amend-def{font-size:11px;color:#666;line-height:1.4}
+.tflow{display:flex;flex-direction:column;align-items:center;gap:0;margin:10px 0}
+.tf-node{border-radius:8px;padding:10px 16px;width:100%;max-width:520px;border:1px solid #e5e5e5;background:#fff}
+.tf-arrow{width:2px;height:12px;background:#ddd;margin:0 auto}
+.tf-title{font-size:13px;font-weight:600;margin-bottom:2px}
+.tf-detail{font-size:12px;color:#555;line-height:1.4}
+.crimes-table{width:100%;border-collapse:collapse;font-size:12px;margin-bottom:10px}
+.crimes-table th{text-align:left;padding:8px 10px;background:#f5f5f5;font-weight:600;font-size:11px;border-bottom:1px solid #ddd}
+.crimes-table td{padding:8px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top;line-height:1.4}
+.crimes-table tr:last-child td{border-bottom:none}
+.crimes-table td:first-child{font-weight:600}
+.bk-card{background:#fff;border-radius:10px;border:1px solid #e5e5e5;padding:13px;margin-bottom:8px;display:grid;grid-template-columns:90px 1fr auto;gap:12px;align-items:start}
+.bk-ch{font-size:22px;font-weight:700;line-height:1;margin-bottom:2px}
+.bk-name{font-size:13px;font-weight:600;margin-bottom:4px}
+.bk-def{font-size:12px;color:#555;line-height:1.5}
+.bk-tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;white-space:nowrap;align-self:start}
+.disc-compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px}
+.dc-card{border-radius:10px;padding:14px;border:1px solid #e5e5e5}
+.dc-title{font-size:14px;font-weight:600;margin-bottom:8px}
+.dc-list{list-style:none}
+.dc-list li{font-size:12px;padding:4px 0;border-bottom:1px solid rgba(0,0,0,.06);line-height:1.4;display:flex;gap:5px}
+.dc-list li:last-child{border-bottom:none}
+.stay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.sched-table{width:100%;border-collapse:collapse;font-size:12px}
+.sched-table th{text-align:left;padding:7px 10px;background:#f5f5f5;font-weight:600;font-size:11px;border-bottom:1px solid #ddd}
+.sched-table td{padding:7px 10px;border-bottom:1px solid #f0f0f0;vertical-align:top;line-height:1.4}
+.sched-table td:first-child{font-weight:600;white-space:nowrap}
+.sched-table tr:last-child td{border-bottom:none}
+</style>
+</head>
+<body>
+<h1>Ch. 5 &amp; 10: Criminal Law + Bankruptcy</h1>
+<div class="sub">CP Exam Study Guide · 13% combined · Criminal Law (7%) + Bankruptcy (6%)</div>
+
+<div class="ch-tabs">
+  <button class="ch-tab active" onclick="switchCh('cr')">⚖️ Criminal Law &amp; Procedure (7%)</button>
+  <button class="ch-tab" onclick="switchCh('bk')">📄 Bankruptcy (6%)</button>
+</div>
+
+<!-- CRIMINAL LAW -->
+<div class="chapter active" id="ch-cr">
+<div class="pills">
+  <button class="pill active" onclick="showSec('cr','elements')">Elements (A-M-C-S)</button>
+  <button class="pill" onclick="showSec('cr','amendments')">Constitutional Amendments</button>
+  <button class="pill" onclick="showSec('cr','procedure')">Criminal Procedure</button>
+  <button class="pill" onclick="showSec('cr','crimes')">Types of Crimes</button>
+  <button class="pill" onclick="showSec('cr','defenses')">Defenses</button>
+  <button class="pill" onclick="showSec('cr','civvcrim')">Civil vs. Criminal</button>
+</div>
+
+<div class="section active" id="cr-s-elements">
+<div class="sec-title">Elements of a Crime — A-M-C-S</div>
+<div class="sec-sub">Every crime requires ALL elements to be proven BEYOND A REASONABLE DOUBT by the prosecution.</div>
+<div class="elem-row">
+  <div class="elem-card" style="border-color:#E24B4A;background:#fff0f0"><div class="elem-letter" style="color:#E24B4A">A</div><div class="elem-word" style="color:#791F1F">Actus Reus</div><div class="elem-def" style="color:#A32D2D">"Guilty act" — the physical act, or an unlawful omission. Thoughts alone are never enough.</div></div>
+  <div class="elem-card" style="border-color:#7F77DD;background:#eeeeff"><div class="elem-letter" style="color:#7F77DD">M</div><div class="elem-word" style="color:#3C3489">Mens Rea</div><div class="elem-def" style="color:#534AB7">"Guilty mind" — criminal intent. Strict liability crimes require NO mens rea.</div></div>
+  <div class="elem-card" style="border-color:#BA7517;background:#fef0d8"><div class="elem-letter" style="color:#BA7517">C</div><div class="elem-word" style="color:#633806">Causation</div><div class="elem-def" style="color:#854F0B">Defendant's act must be the proximate cause of the resulting harm.</div></div>
+  <div class="elem-card" style="border-color:#1D9E75;background:#d8f5ee"><div class="elem-letter" style="color:#1D9E75">S</div><div class="elem-word" style="color:#085041">Social Harm</div><div class="elem-def" style="color:#0F6E56">A harmful result recognized by law — hitting someone, stealing, etc.</div></div>
+</div>
+<div class="grid3">
+  <div class="card" style="border-color:#185FA5;background:#ddeeff"><div class="card-title" style="color:#0C447C">General Intent</div><div class="card-def" style="color:#185FA5">Defendant knowingly committed the act and was aware of its prohibited result.</div></div>
+  <div class="card" style="border-color:#1D9E75;background:#d8f5ee"><div class="card-title" style="color:#085041">Specific Intent</div><div class="card-def" style="color:#0F6E56">Defendant had a particular purpose in committing the act — intended a specific outcome beyond the act itself.</div></div>
+  <div class="card" style="border-color:#BA7517;background:#fef0d8"><div class="card-title" style="color:#633806">Strict Liability</div><div class="card-def" style="color:#854F0B">No mens rea required — the act itself creates liability. Example: statutory rape, selling alcohol to a minor.</div></div>
+  <div class="card"><div class="card-title">Transferred Intent</div><div class="card-def">"Collateral damage" — person intends to harm A but accidentally harms B. Intent transfers to the actual victim.</div></div>
+  <div class="card"><div class="card-title">Felony</div><div class="card-def">Serious crime punishable by imprisonment of more than 1 year. Examples: murder, rape, robbery, arson, burglary.</div></div>
+  <div class="card"><div class="card-title">Misdemeanor</div><div class="card-def">Less serious crime punishable by up to 1 year in jail and/or fine. Example: petty theft, simple assault.</div></div>
+</div>
+<div class="trap"><strong>Civil vs. Criminal burden:</strong> Civil = preponderance of evidence (51%+). Criminal = beyond a reasonable doubt (~95%+). Government (prosecutor) bears the entire burden — defendant never has to prove innocence.</div>
+</div>
+
+<div class="section" id="cr-s-amendments">
+<div class="sec-title">Constitutional Amendments in Criminal Law</div>
+<div class="sec-sub">Know which amendment applies to which right — NALA tests these constantly in scenario format.</div>
+<div class="amend-grid">
+  <div class="amend-card" style="border-color:#185FA5;background:#ddeeff"><div class="amend-num" style="color:#185FA5">4th</div><div><div class="amend-title" style="color:#0C447C">Search &amp; Seizure</div><div class="amend-def" style="color:#185FA5">Protects against unreasonable searches and seizures. Requires probable cause for warrants. Plain View Rule: if officer is lawfully present, visible evidence may be seized. Does NOT apply to private security guards.</div></div></div>
+  <div class="amend-card" style="border-color:#1D9E75;background:#d8f5ee"><div class="amend-num" style="color:#1D9E75">5th</div><div><div class="amend-title" style="color:#085041">Due Process &amp; Self-Incrimination</div><div class="amend-def" style="color:#0F6E56">Right to remain silent. No double jeopardy. No self-incrimination. Basis of Miranda v. Arizona (1966).</div></div></div>
+  <div class="amend-card" style="border-color:#BA7517;background:#fef0d8"><div class="amend-num" style="color:#BA7517">6th</div><div><div class="amend-title" style="color:#633806">Right to Trial</div><div class="amend-def" style="color:#854F0B">Speedy and public trial · jury of peers · know nature of charges · legal representation · confront witnesses. Gideon v. Wainwright: right to appointed counsel.</div></div></div>
+  <div class="amend-card" style="border-color:#E24B4A;background:#fff0f0"><div class="amend-num" style="color:#E24B4A">8th</div><div><div class="amend-title" style="color:#791F1F">Cruel &amp; Unusual Punishment</div><div class="amend-def" style="color:#A32D2D">Prohibits excessive bail, excessive fines, and cruel/unusual punishment. Death penalty banned 1972, reinstated 1977.</div></div></div>
+  <div class="amend-card" style="border-color:#7F77DD;background:#eeeeff"><div class="amend-num" style="color:#7F77DD">14th</div><div><div class="amend-title" style="color:#3C3489">Equal Protection &amp; Due Process</div><div class="amend-def" style="color:#534AB7">Full citizenship rights to all born in U.S. Illegal for any state to deny equal protection. Applies federal Bill of Rights to states ("incorporation doctrine").</div></div></div>
+  <div class="amend-card" style="border-color:#1D9E75;background:#d8f5ee"><div class="amend-num" style="color:#0F6E56" style="font-size:16px">MIR</div><div><div class="amend-title" style="color:#085041">Miranda v. Arizona (1966) — 5th Amendment</div><div class="amend-def" style="color:#0F6E56">(1) Right to remain silent · (2) Anything said can be used against them · (3) Right to attorney · (4) If cannot afford attorney, one will be appointed</div></div></div>
+</div>
+<div class="trap"><strong>Key limitations:</strong> Ex post facto = cannot be convicted under a law passed AFTER the act. Double Jeopardy = cannot be tried twice for the SAME crime in the SAME jurisdiction (state + federal = different sovereigns, allowed). Void for Vagueness = statute must be clear.</div>
+</div>
+
+<div class="section" id="cr-s-procedure">
+<div class="sec-title">Anatomy of a Criminal Case</div>
+<div class="sec-sub">Know every step in order — and which constitutional protection applies at each stage.</div>
+<div class="tflow">
+  <div class="tf-node" style="border-color:#185FA5;background:#ddeeff"><div class="tf-title" style="color:#0C447C">1. Investigation</div><div class="tf-detail" style="color:#185FA5">Police investigate. Requires probable cause for arrest/search warrant. 4th Amendment protections apply.</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#1D9E75;background:#d8f5ee"><div class="tf-title" style="color:#085041">2. Arrest</div><div class="tf-detail" style="color:#0F6E56">Arrest warrant must: name/describe defendant · state offense · command arrest · be signed by judge. Miranda warnings required before custodial interrogation.</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#BA7517;background:#fef0d8"><div class="tf-title" style="color:#633806">3. Charging: Indictment or Information</div><div class="tf-detail" style="color:#854F0B">Grand jury indictment (felonies, federal) OR prosecutor files Information (misdemeanors/states). Grand jury = 23 citizens, secret proceedings, determine probable cause to charge.</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#7F77DD;background:#eeeeff"><div class="tf-title" style="color:#3C3489">4. Arraignment</div><div class="tf-detail" style="color:#534AB7">Defendant formally hears charges. Enters plea: guilty, not guilty, or nolo contendere (no contest — accepts punishment without admitting guilt).</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node"><div class="tf-title">5. Bail &amp; Pretrial / Plea Bargaining</div><div class="tf-detail">8th Amendment: bail must not be excessive. Plea bargaining common at this stage.</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#E24B4A;background:#fff0f0"><div class="tf-title" style="color:#791F1F">6. Trial</div><div class="tf-detail" style="color:#A32D2D">Prosecution bears entire burden — beyond a reasonable doubt. 6th Amendment: jury of peers, right to counsel, confront witnesses, public and speedy trial.</div></div>
+  <div class="tf-arrow"></div>
+  <div class="tf-node" style="border-color:#1D9E75;background:#d8f5ee"><div class="tf-title" style="color:#085041">7. Sentencing &amp; Appeals</div><div class="tf-detail" style="color:#0F6E56">Purposes: rehabilitation · restraint/incapacitation · individual deterrence · general deterrence · retribution. Defendant may appeal.</div></div>
+</div>
+<div class="info"><strong>Venue in criminal cases:</strong> Must be tried in the state and district WHERE THE CRIME WAS COMMITTED (6th Amendment). | <strong>Nolo Contendere:</strong> "No contest" — accepts punishment without admitting guilt. Cannot be used as evidence of guilt in a civil case.</div>
+</div>
+
+<div class="section" id="cr-s-crimes">
+<div class="sec-title">Types of Crimes — Know the Elements</div>
+<div class="sec-sub">NALA tests the specific elements and distinctions between similar crimes.</div>
+<table class="crimes-table" style="border:1px solid #e5e5e5;border-radius:10px;overflow:hidden">
+<tr><th style="width:130px">Crime</th><th>Definition &amp; Key Elements</th><th>Key Distinction</th></tr>
+<tr><td>Assault</td><td>Intentional act causing APPREHENSION of imminent harmful/offensive contact. No contact required.</td><td style="color:#791F1F">Fear of contact — not actual contact</td></tr>
+<tr><td>Battery</td><td>Intentional harmful or offensive PHYSICAL CONTACT with another. Contact is required.</td><td style="color:#791F1F">Actual physical contact required</td></tr>
+<tr><td>Homicide</td><td>Killing of a human being. Murder = unlawful, with malice aforethought. Manslaughter = without malice (heat of passion or negligence).</td><td>Murder vs. Manslaughter = presence of malice</td></tr>
+<tr><td>Burglary</td><td>Breaking and entering into a DWELLING at NIGHTTIME with intent to commit a felony inside.</td><td style="color:#791F1F">Dwelling + nighttime + intent to commit felony inside</td></tr>
+<tr><td>Robbery</td><td>Taking property FROM A PERSON using force or threat of force. Aggravated form of larceny.</td><td style="color:#791F1F">Must take from a PERSON using force</td></tr>
+<tr><td>Larceny</td><td>Unlawful taking and carrying away of another's property with intent to permanently deprive.</td><td>No force required — distinguishes from robbery</td></tr>
+<tr><td>Embezzlement</td><td>Fraudulent misappropriation of property lawfully entrusted to the defendant. Common with employees.</td><td>Defendant lawfully HAD possession — then stole it</td></tr>
+<tr><td>Perjury</td><td>Knowingly making false statements under oath in a judicial proceeding.</td><td>Subornation of perjury = convincing someone ELSE to commit perjury</td></tr>
+<tr><td>Bribery</td><td>Offering, giving, soliciting, or receiving any item of value to influence an official's actions.</td><td>Applies to both the giver AND receiver</td></tr>
+<tr><td>Conspiracy</td><td>Agreement between two or more persons to commit an unlawful act. Some states require an overt act in furtherance.</td><td>The agreement itself is the crime — no act required in federal law</td></tr>
+</table>
+</div>
+
+<div class="section" id="cr-s-defenses">
+<div class="sec-title">Criminal Defenses</div>
+<div class="sec-sub">Defenses either negate an element of the crime or justify/excuse the conduct.</div>
+<div class="grid3">
+  <div class="card" style="border-color:#1D9E75;background:#d8f5ee"><div class="badge" style="background:#0F6E56;color:#fff">Justification</div><div class="card-title" style="color:#085041">Self-Defense</div><div class="card-def" style="color:#0F6E56">Force must be proportionate to threat. Deadly force only when facing imminent death or serious injury. Duty to retreat in some states (castle doctrine exception: own home).</div></div>
+  <div class="card" style="border-color:#185FA5;background:#ddeeff"><div class="badge" style="background:#185FA5;color:#fff">Justification</div><div class="card-title" style="color:#0C447C">Defense of Others/Property</div><div class="card-def" style="color:#185FA5">Can use reasonable force to defend others. Cannot use deadly force to protect property alone.</div></div>
+  <div class="card" style="border-color:#7F77DD;background:#eeeeff"><div class="badge" style="background:#534AB7;color:#fff">Excuse</div><div class="card-title" style="color:#3C3489">Insanity Defense</div><div class="card-def" style="color:#534AB7">Defendant lacked mental capacity to understand act was wrong. Tests: M'Naghten (didn't know act was wrong), Irresistible Impulse, Model Penal Code.</div></div>
+  <div class="card" style="border-color:#BA7517;background:#fef0d8"><div class="badge" style="background:#854F0B;color:#fff">Excuse</div><div class="card-title" style="color:#633806">Infancy Defense</div><div class="card-def" style="color:#854F0B">Under age 7: NO criminal liability. Under age 14: rebuttable presumption of no liability.</div></div>
+  <div class="card" style="border-color:#E24B4A;background:#fff0f0"><div class="badge" style="background:#E24B4A;color:#fff">Procedural</div><div class="card-title" style="color:#791F1F">Entrapment</div><div class="card-def" style="color:#A32D2D">Valid if: (1) criminal design originated with LAW ENFORCEMENT, AND (2) defendant was NOT predisposed to commit the crime. Cannot be entrapped by a private citizen.</div></div>
+  <div class="card"><div class="badge" style="background:#555;color:#fff">Negates Mens Rea</div><div class="card-title">Mistake of Fact / Involuntary Intoxication</div><div class="card-def">Reasonable mistake about a fact negates required mental state. Involuntary intoxication (without knowledge) = valid defense. Voluntary intoxication is generally NOT a defense.</div></div>
+</div>
+<div class="trap"><strong>Voluntary intoxication</strong> is NOT a defense to general intent crimes or crimes involving negligence, recklessness, or strict liability. Only potentially relevant for specific intent crimes.</div>
+</div>
+
+<div class="section" id="cr-s-civvcrim">
+<div class="sec-title">Civil vs. Criminal Law — Key Distinctions</div>
+<div class="sec-sub">The same act can give rise to BOTH a civil tort action AND a criminal prosecution — entirely separate proceedings.</div>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px">
+  <div style="background:#d8f5ee;border-radius:10px;padding:14px;border:1px solid #1D9E75">
+    <div style="font-size:14px;font-weight:600;color:#085041;margin-bottom:8px">Criminal Law</div>
+    <div class="dc-list" style="color:#0F6E56">
+      <div style="font-size:12px;margin-bottom:4px">• Government (prosecutor) brings suit</div>
+      <div style="font-size:12px;margin-bottom:4px">• Burden: beyond a reasonable doubt (~95%+)</div>
+      <div style="font-size:12px;margin-bottom:4px">• Penalty: incarceration, fines, or both</div>
+      <div style="font-size:12px">• Goal: punishment, deterrence, rehabilitation</div>
+    </div>
+  </div>
+  <div style="background:#fff0f0;border-radius:10px;padding:14px;border:1px solid #E24B4A">
+    <div style="font-size:14px;font-weight:600;color:#791F1F;margin-bottom:8px">Civil Law (Tort)</div>
+    <div style="color:#A32D2D">
+      <div style="font-size:12px;margin-bottom:4px">• Injured private party (plaintiff) brings suit</div>
+      <div style="font-size:12px;margin-bottom:4px">• Burden: preponderance of evidence (51%+)</div>
+      <div style="font-size:12px;margin-bottom:4px">• Remedy: money damages or equitable relief</div>
+      <div style="font-size:12px">• Goal: compensate victim, make them whole</div>
+    </div>
+  </div>
+</div>
+<div class="tip"><strong>Classic example:</strong> O.J. Simpson — acquitted in criminal trial (beyond a reasonable doubt not met) BUT found liable in civil trial (preponderance of evidence met). Same act, two separate proceedings, two different outcomes. This is perfectly constitutional — not double jeopardy.</div>
+</div>
+</div>
+
+<!-- BANKRUPTCY CHAPTER -->
+<div class="chapter" id="ch-bk">
+<div class="pills">
+  <button class="pill active" onclick="showSec('bk','chapters')">Bankruptcy Chapters</button>
+  <button class="pill" onclick="showSec('bk','autostay')">Automatic Stay</button>
+  <button class="pill" onclick="showSec('bk','discharge')">Discharge</button>
+  <button class="pill" onclick="showSec('bk','schedules')">Schedules</button>
+  <button class="pill" onclick="showSec('bk','players')">Key Players</button>
+  <button class="pill" onclick="showSec('bk','vocab')">Key Terms</button>
+</div>
+
+<div class="section active" id="bk-s-chapters">
+<div class="sec-title">The Bankruptcy Chapters — Know Who Files What</div>
+<div class="sec-sub">Each chapter serves a different debtor. The most tested are Chapters 7, 11, and 13.</div>
+<div class="bk-card" style="border-color:#E24B4A;background:#fff0f0"><div><div class="bk-ch" style="color:#E24B4A">Ch. 7</div><div style="font-size:11px;color:#A32D2D">Liquidation</div></div><div><div class="bk-name" style="color:#791F1F">Straight Bankruptcy / Liquidation</div><div class="bk-def" style="color:#A32D2D">Trustee liquidates non-exempt assets, distributes proceeds to creditors. Debtor gets a fresh start — most debts discharged. Means test required. Credit counseling 180 days before filing. Most common chapter.</div></div><div class="bk-tag" style="background:#fff0f0;color:#791F1F;border:1px solid #E24B4A">Individuals &amp; businesses</div></div>
+<div class="bk-card" style="border-color:#7F77DD;background:#eeeeff"><div><div class="bk-ch" style="color:#7F77DD">Ch. 9</div><div style="font-size:11px;color:#534AB7">Municipal</div></div><div><div class="bk-name" style="color:#3C3489">Municipal Reorganization</div><div class="bk-def" style="color:#534AB7">For municipalities — cities, counties, school districts, taxing districts. Allows debt adjustment while continuing operations. <strong>NO trustee EVER appointed.</strong> Rare.</div></div><div class="bk-tag" style="background:#eeeeff;color:#3C3489;border:1px solid #7F77DD">Municipalities only</div></div>
+<div class="bk-card" style="border-color:#185FA5;background:#ddeeff"><div><div class="bk-ch" style="color:#185FA5">Ch. 11</div><div style="font-size:11px;color:#0C447C">Reorganization</div></div><div><div class="bk-name" style="color:#0C447C">Business Reorganization</div><div class="bk-def" style="color:#185FA5">Business continues operating under court supervision while restructuring debts. Debtor in Possession (DIP) manages business. Has exclusive right to file plan of reorganization. Very costly.</div></div><div class="bk-tag" style="background:#ddeeff;color:#185FA5;border:1px solid #378ADD">Businesses</div></div>
+<div class="bk-card" style="border-color:#1D9E75;background:#d8f5ee"><div><div class="bk-ch" style="color:#1D9E75">Ch. 12</div><div style="font-size:11px;color:#085041">Family Farmers</div></div><div><div class="bk-name" style="color:#085041">Family Farmers &amp; Fishing</div><div class="bk-def" style="color:#0F6E56">Reorganization for family farmers and fishing businesses. Trustee does NOT liquidate livestock or crops. 80% of assets must be farming-related for partnership/corporation.</div></div><div class="bk-tag" style="background:#d8f5ee;color:#085041;border:1px solid #1D9E75">Family farms</div></div>
+<div class="bk-card" style="border-color:#BA7517;background:#fef0d8"><div><div class="bk-ch" style="color:#BA7517">Ch. 13</div><div style="font-size:11px;color:#633806">Wage Earner</div></div><div><div class="bk-name" style="color:#633806">Wage Earner Plan / Reorganization</div><div class="bk-def" style="color:#854F0B">Individual keeps property and pays portion of debts over 3–5 years via repayment plan. Trustee paid up to 10% of payments (not on assets). Sole proprietors can file if not an entity. "Super discharge" after successful completion.</div></div><div class="bk-tag" style="background:#fef0d8;color:#633806;border:1px solid #BA7517">Individuals</div></div>
+<div class="bk-card"><div><div class="bk-ch" style="color:#666">Ch. 15</div><div style="font-size:11px;color:#999">Cross-Border</div></div><div><div class="bk-name">Cross-Border / International</div><div class="bk-def">For debtors with assets in both the U.S. and foreign countries. Ancillary to primary foreign proceeding.</div></div><div class="bk-tag" style="background:#f5f5f5;color:#666">International</div></div>
+<div class="trap"><strong>No trustee in Chapter 9</strong> — this is the ONLY chapter where a trustee is NEVER appointed. | Trustee appointed by DOJ — not the court. | In Ch. 11, debtor in possession (DIP) acts in trustee-like capacity.</div>
+</div>
+
+<div class="section" id="bk-s-autostay">
+<div class="sec-title">The Automatic Stay — Section 362</div>
+<div class="sec-sub">The most powerful tool in bankruptcy — filing a petition IMMEDIATELY stops all collection activity.</div>
+<div class="card" style="border-color:#185FA5;background:#ddeeff;margin-bottom:12px">
+  <div class="card-title" style="color:#0C447C;font-size:14px">What the Automatic Stay Does (§ 362)</div>
+  <div class="card-def" style="color:#185FA5">The moment a bankruptcy petition is filed, ALL collection activity against the debtor must IMMEDIATELY STOP — lawsuits, foreclosures, wage garnishments, phone calls, repossessions, liens. Applies automatically with no court order needed.</div>
+</div>
+<div class="stay-grid">
+  <div class="card" style="border-color:#E24B4A;background:#fff0f0"><div class="card-title" style="color:#791F1F">NOT Stopped by Automatic Stay</div><div class="card-def" style="color:#A32D2D">Child support · Alimony / spousal support · Criminal proceedings · Tax audits · Certain pension obligations. These continue regardless of filing.</div></div>
+  <div class="card" style="border-color:#BA7517;background:#fef0d8"><div class="card-title" style="color:#633806">2nd Filing Within 1 Year</div><div class="card-def" style="color:#854F0B">Automatic stay lasts only 30 days. Must file motion to extend stay AND obtain court order within those 30 days.</div></div>
+  <div class="card" style="border-color:#E24B4A;background:#fff0f0"><div class="card-title" style="color:#791F1F">3rd Filing Within 1 Year</div><div class="card-def" style="color:#A32D2D">NO automatic stay at all. Can file a motion asking court to impose a stay, but it is not automatic.</div></div>
+</div>
+</div>
+
+<div class="section" id="bk-s-discharge">
+<div class="sec-title">Discharge — What Gets Wiped Out (and What Doesn't)</div>
+<div class="sec-sub">Discharge releases the debtor from personal liability for debts. Know what CAN and CANNOT be discharged.</div>
+<div class="disc-compare">
+  <div class="dc-card" style="background:#d8f5ee;border-color:#1D9E75"><div class="dc-title" style="color:#085041">✓ Generally Dischargeable</div><ul class="dc-list"><li style="color:#0F6E56"><span>✓</span>Credit card debt</li><li style="color:#0F6E56"><span>✓</span>Medical bills</li><li style="color:#0F6E56"><span>✓</span>Personal loans</li><li style="color:#0F6E56"><span>✓</span>Utility bills</li><li style="color:#0F6E56"><span>✓</span>Most civil judgments</li><li style="color:#0F6E56"><span>✓</span>Property settlement in divorce (Ch. 7 only)</li></ul></div>
+  <div class="dc-card" style="background:#fff0f0;border-color:#E24B4A"><div class="dc-title" style="color:#791F1F">✕ NEVER Dischargeable</div><ul class="dc-list"><li style="color:#A32D2D"><span>✕</span>Child support</li><li style="color:#A32D2D"><span>✕</span>Alimony / spousal support</li><li style="color:#A32D2D"><span>✕</span>Most student loans</li><li style="color:#A32D2D"><span>✕</span>Most tax debts</li><li style="color:#A32D2D"><span>✕</span>Fraud / embezzlement</li><li style="color:#A32D2D"><span>✕</span>Breach of fiduciary duty</li><li style="color:#A32D2D"><span>✕</span>Criminal fines / restitution</li><li style="color:#A32D2D"><span>✕</span>DUI-related personal injury debts</li></ul></div>
+</div>
+<div class="tip"><strong>Chapter 13 "Super Discharge":</strong> Chapter 13 offers a broader discharge than Chapter 7 — including some debts (like property settlement in divorce) that cannot be discharged in Ch. 7. Only granted after SUCCESSFUL COMPLETION of the full 3–5 year payment plan.</div>
+</div>
+
+<div class="section" id="bk-s-schedules">
+<div class="sec-title">Bankruptcy Schedules</div>
+<div class="sec-sub">Filed with the petition — give the court a complete financial snapshot of the debtor.</div>
+<table class="sched-table" style="border:1px solid #e5e5e5;border-radius:10px;overflow:hidden;margin-bottom:12px">
+<tr><th>Schedule</th><th>What it Lists</th></tr>
+<tr><td>A/B</td><td>All property (assets) — bank accounts, real estate, vehicles, jewelry, retirement funds, firearms, pets, etc.</td></tr>
+<tr><td>C</td><td>Property claimed as exempt — property protected from liquidation under federal or state exemptions</td></tr>
+<tr><td>D</td><td>Secured creditors — mortgages, auto loans, lien holders (judgment, medical, tax)</td></tr>
+<tr><td>E/F</td><td>Unsecured creditors — priority (taxes, child support) and non-priority (credit cards, medical bills)</td></tr>
+<tr><td>G</td><td>Executory contracts and unexpired leases — contracts requiring performance by all parties</td></tr>
+<tr><td>H</td><td>Co-debtors — anyone else liable on a listed debt (co-signers)</td></tr>
+<tr><td>I / J</td><td>Monthly income (I) and monthly expenses (J) — used for means test and feasibility analysis</td></tr>
+</table>
+<div class="info"><strong>Key filing requirements:</strong> Credit counseling within 180 days BEFORE filing · Statement of Financial Affairs within 14 days of petition · Means Test (Statement of Current Monthly Income) · Debtor education certificate before discharge.</div>
+</div>
+
+<div class="section" id="bk-s-players">
+<div class="sec-title">Key Players in Bankruptcy</div>
+<div class="sec-sub">Know each player's role and which chapter they appear in.</div>
+<div class="grid2">
+  <div class="card" style="border-color:#E24B4A;background:#fff0f0"><div class="badge" style="background:#E24B4A;color:#fff">All chapters</div><div class="card-title" style="color:#791F1F">Debtor</div><div class="card-def">Person or entity that owes debts and files for bankruptcy protection. Has duties: full financial disclosure, cooperate with trustee, attend meetings, complete counseling.</div></div>
+  <div class="card" style="border-color:#185FA5;background:#ddeeff"><div class="badge" style="background:#185FA5;color:#fff">Ch. 7, 12, 13</div><div class="card-title" style="color:#0C447C">Trustee</div><div class="card-def">Appointed by DOJ; assigned per court. In Ch. 7: liquidates non-exempt assets. In Ch. 13: receives and distributes debtor's payments (paid up to 10% of payments). NEVER appointed in Ch. 9.</div></div>
+  <div class="card" style="border-color:#1D9E75;background:#d8f5ee"><div class="badge" style="background:#0F6E56;color:#fff">Ch. 11</div><div class="card-title" style="color:#085041">Debtor in Possession (DIP)</div><div class="card-def">In Ch. 11, debtor continues managing the business while restructuring. Has exclusive right to file plan of reorganization.</div></div>
+  <div class="card" style="border-color:#BA7517;background:#fef0d8"><div class="badge" style="background:#854F0B;color:#fff">All chapters</div><div class="card-title" style="color:#633806">Creditor</div><div class="card-def">Party owed money by debtor. Files Proof of Claim to assert claim against estate. Secured creditors (with collateral) paid before unsecured creditors.</div></div>
+  <div class="card" style="border-color:#7F77DD;background:#eeeeff"><div class="badge" style="background:#534AB7;color:#fff">341 Meeting</div><div class="card-title" style="color:#3C3489">Meeting of Creditors</div><div class="card-def">Required meeting where creditors can question debtor about finances. Debtor must appear and answer under oath. NOT held before a judge — held before the trustee.</div></div>
+  <div class="card"><div class="badge" style="background:#ddd;color:#555">Historical only</div><div class="card-title">Referee</div><div class="card-def">Historical role — NO LONGER a player in modern bankruptcy cases. If exam asks what is NOT a current bankruptcy player → Referee.</div></div>
+</div>
+</div>
+
+<div class="section" id="bk-s-vocab">
+<div class="sec-title">Key Bankruptcy Terms</div>
+<div class="sec-sub">These definitions appear directly in exam questions — know them precisely.</div>
+<div class="grid2">
+  <div class="card"><div class="card-title">Automatic Stay (§ 362)</div><div class="card-def">Immediate halt to all collection activity upon filing petition. Stops lawsuits, foreclosures, garnishments, calls.</div></div>
+  <div class="card"><div class="card-title">Discharge</div><div class="card-def">Release from personal liability for debts. Ch. 7: upon case closing. Ch. 13: after completing 3–5 year plan.</div></div>
+  <div class="card"><div class="card-title">Exemption</div><div class="card-def">Property the debtor gets to keep — protected from liquidation under federal or state exemptions (homestead, vehicle, tools of trade).</div></div>
+  <div class="card"><div class="card-title">Proof of Claim</div><div class="card-def">Document filed by creditor asserting a claim against the bankruptcy estate.</div></div>
+  <div class="card"><div class="card-title">Executory Contract</div><div class="card-def">Contract requiring performance by all parties. Listed on Schedule G. Trustee or debtor may assume or reject.</div></div>
+  <div class="card"><div class="card-title">Fraudulent Transfer</div><div class="card-def">Transfer of property for less than fair value within 1 year (sometimes 4 years) before bankruptcy to hide assets from creditors. Can be voided by trustee.</div></div>
+  <div class="card"><div class="card-title">Preferential Transfer</div><div class="card-def">Payment to a creditor within 90 days before filing (1 year for insiders) giving that creditor more than in Ch. 7. Can be clawed back — UNLESS ordinary course of business.</div></div>
+  <div class="card"><div class="card-title">Means Test</div><div class="card-def">Calculation comparing debtor's income to state median. If income too high → cannot file Ch. 7 (must use Ch. 13). Prevents abuse.</div></div>
+  <div class="card"><div class="card-title">Reaffirmation</div><div class="card-def">Debtor agrees to remain liable for a specific dischargeable debt (e.g., car loan) to keep the collateral. Must be approved by court.</div></div>
+  <div class="card"><div class="card-title">Insolvent</div><div class="card-def">When total debts exceed total assets. Required condition for Ch. 9 (municipal) filing.</div></div>
+  <div class="card"><div class="card-title">Involuntary Petition</div><div class="card-def">Filed by creditors (not debtor) forcing debtor into bankruptcy under Ch. 7 or 11.</div></div>
+  <div class="card"><div class="card-title">Final Decree</div><div class="card-def">Court order reflecting that the case has been fully administered and closed.</div></div>
+</div>
+<div class="trap"><strong>Top exam traps:</strong> (1) Ch. 9 = NO trustee EVER. (2) Child support and alimony CANNOT be discharged and are NOT stopped by automatic stay. (3) Referee is NOT a current bankruptcy player. (4) 2nd filing = 30-day stay. 3rd filing = no automatic stay. (5) Trustee appointed by DOJ — not the court.</div>
+</div>
+</div>
+
+<script>
+function switchCh(ch){
+  document.querySelectorAll('.chapter').forEach(c=>c.classList.remove('active'));
+  document.querySelectorAll('.ch-tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('ch-'+ch).classList.add('active');
+  event.target.classList.add('active');
+  event.target.style.background=ch==='cr'?'#3C3489':'#633806';
+  event.target.style.borderColor=ch==='cr'?'#7F77DD':'#BA7517';
+  event.target.style.color='#fff';
+  document.querySelectorAll('.ch-tab').forEach(t=>{
+    if(!t.classList.contains('active')){t.style.background='#fff';t.style.color='#555';t.style.borderColor='#ddd';}
+  });
+}
+function showSec(ch,id){
+  document.querySelectorAll('#ch-'+ch+' .section').forEach(s=>s.classList.remove('active'));
+  document.querySelectorAll('#ch-'+ch+' .pill').forEach(p=>p.classList.remove('active'));
+  document.getElementById(ch+'-s-'+id).classList.add('active');
+  event.target.classList.add('active');
+}
+</script>
+</body>
+</html>
